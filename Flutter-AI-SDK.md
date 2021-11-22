@@ -11,7 +11,7 @@
       path: ../aisdk
 ```
 # 人脸识别（口罩识别）功能
-### 1.下载人脸识别功能所需要的AI模型
+### 1.下载所需要的AI模型
 下载[模型文件](https://github.com/10antz22/aisdk/releases/download/v1.0/facemask_v1.tflite)和[label文件](https://github.com/10antz22/aisdk/releases/download/v1.0/facemask_v1.txt)，然后将这两个文件放到项目目录的`assets`目录下， 如`assets/models/`目录下。<br/>
 打开flutter项目的`pubspec.yaml`文件，在`assets`下方声明新加入的两个文件。
 ```
@@ -65,7 +65,7 @@
 # 人脸比对功能
 　　人脸比对功能需要用到两个AI功能，首先需要通过人脸识别功能识别出图片中的人脸坐标，然后根据坐标将人脸部分图片切出，将人脸部分图片传人脸特征值提取的AI模型，得到人脸对应的特征值。 之后就可以根据人脸的特征值来判断两张图片中的人脸是否是同一个人。<br/>
 　　上一部分已经详细的介绍了人脸识别的功能，本部分只介绍如何使用人脸特征提取功能。
-### 1.下载人脸特征提取功能所需要的AI模型
+### 1.下载所需要的AI模型
 下载[模型文件](https://github.com/10antz22/aisdk/releases/download/v1.0/facenet_v1.tflite)，然后将文件放到项目目录的`assets`目录下， 如`assets/models/`目录下。<br/>
 打开flutter项目的`pubspec.yaml`文件，在`assets`下方声明新加入的两个文件。
 ```
