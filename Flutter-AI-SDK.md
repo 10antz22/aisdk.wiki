@@ -1,4 +1,4 @@
-　　建议您首先阅读[快速开始](https://github.com/10antz22/aisdk/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)后，理解了本AI SDK的基本步骤后，再来阅读本文档。
+建议您首先阅读[快速开始](https://github.com/10antz22/aisdk/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)后，理解了本AI SDK的基本步骤后，再来阅读本文档。
 ***
 
 本文档将介绍如何使用flutter AI SDK来实现人脸识别（口罩识别），人脸比对，物体识别，图像分割，超分辨率功能。
@@ -138,6 +138,61 @@ double simDistance(List<double> vector1, List<double> vector2) {
 double compareTwoFace(List<double> faceVector, List<double> otherFaceToken) {
   double distance = simDistance(faceVector, otherFaceToken);
   return distance;
+}
+```
+
+# 物体识别功能
+### 1.下载所需要的AI模型
+下载[模型文件](https://github.com/10antz22/aisdk/releases/download/v1.0/object_detection_v1.tflite)和[label文件](https://github.com/10antz22/aisdk/releases/download/v1.0/object_detection_v1.txt)，然后将这两个文件放到项目目录的`assets`目录下， 如`assets/models/`目录下。<br/>
+打开flutter项目的`pubspec.yaml`文件，在`assets`下方声明新加入的两个文件。
+```
+  assets:
+    - assets/object_detection_v1.tflite
+    - assets/object_detection_v1.txt
+```
+### 2. 初始化AI SDK
+* modelPath:模型文件对应的路径
+* labelPath:label文件路径
+* modelCateogry:`Aisdk.MODEL_CATEGORY_OBJECT_DETECTION`
+```
+  import 'package:aisdk/aisdk.dart';
+  @override
+  void initState() {
+    super.initState();
+    initAISDK();
+  }
+
+  Future<void> initAISDK() async {
+    Map resultMap = await Aisdk.init(
+        modelPath: "assets/models/object_detection_v1.tflite",
+        modelCateogry: Aisdk.MODEL_CATEGORY_OBJECT_DETECTION,
+        labelPath: "assets/models/object_detection_v1.txt");
+    print("initAISDK:$resultMap");
+  }
+```
+### 3. 调用AI模型
+　　通过inferenceOnImage调用AI模型，参数为推理图片的路径。
+　　调用成功后，返回了图片中所有的可识别物体的坐标位置，置信度以及物体的名称。
+```
+Map resultMap = await Aisdk.inferenceOnImage(path: imagePath);
+if (resultMap["error"] != null) {
+  print("失敗しました:${resultMap["error"]}");
+} else {
+  List<dynamic> resultList = resultMap["result"];
+  objList = [];
+  for (dynamic objInfo in resultList) {
+    Map objMap = objInfo;
+    DetectObject obj = DetectObject();
+    obj.x = objMap["x"];
+    obj.y = objMap["y"];
+    obj.w = objMap["w"];
+    obj.h = objMap["h"];
+    obj.confidence = objMap["confidence"];
+    obj.label = objMap["className"];
+
+    objList.add(obj);
+  }
+  setState(() {});
 }
 ```
 
