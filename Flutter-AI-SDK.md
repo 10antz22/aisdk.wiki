@@ -62,3 +62,84 @@
       setState(() {});
     }
 ```
+# 人脸比对功能
+　　人脸比对功能需要用到两个AI功能，首先需要通过人脸识别功能识别出图片中的人脸坐标，然后根据坐标将人脸部分图片切出，将人脸部分图片传人脸特征值提取的AI模型，得到人脸对应的特征值。 之后就可以根据人脸的特征值来判断两张图片中的人脸是否是同一个人。<br/>
+　　上一部分已经详细的介绍了人脸识别的功能，本部分只介绍如何使用人脸特征提取功能。
+### 1.下载人脸特征提取功能所需要的AI模型
+下载[模型文件](https://github.com/10antz22/aisdk/releases/download/v1.0/facenet_v1.tflite)，然后将文件放到项目目录的`assets`目录下， 如`assets/models/`目录下。<br/>
+打开flutter项目的`pubspec.yaml`文件，在`assets`下方声明新加入的两个文件。
+```
+  assets:
+    - assets/facenet_v1.tflite
+```
+### 2. 初始化AI SDK
+* modelPath:人脸特征提取模型对应的路径
+* labelPath:""
+* modelCateogry:`Aisdk.MODEL_CATEGORY_FACE_MOBILENET`
+```
+  import 'package:aisdk/aisdk.dart';
+  @override
+  void initState() {
+    super.initState();
+    initAISDK();
+  }
+
+  Future<void> initAISDK() async {
+    Map resultMap = await Aisdk.init(modelPath: "assets/models/facenet_v1.tflite", modelCateogry: Aisdk.MODEL_CATEGORY_FACE_MOBILENET, labelPath: "");
+    print("initFaceMobileNetModel:$resultMap");
+  }
+```
+### 3. 调用AI模型
+通过inferenceOnImage调用AI模型，参数为人脸图片的路径。
+调用成功后，返回了人脸的特征值。
+```
+  Future<List<double>> callFaceMobileNet(String imagePath) async {
+    Map resultMap = await Aisdk.inferenceOnImage(path: imagePath);
+    if (resultMap["error"] != null) {
+      print("失敗しました:${resultMap["error"]}");
+      return null;
+    } else {
+      List<dynamic> resultList = resultMap["result"];
+      List<double> faceFeature = List<double>.from(resultList);
+      return faceFeature;
+    }
+  }
+```
+### 4. 比较人脸特征值
+通过调用`callFaceMobileNet()`方法，得到了两张人脸图片的特征值，然后计算得出两张人脸特征值的距离，距离越小代表相似度越高。一般来说，如果距离小于0.9，是同一个人的可能性较高。
+```
+List<double> face1Vector = await callFaceMobileNet(savedFace1FilePath);
+List<double> face2Vector = await callFaceMobileNet(savedFace2FilePath);
+if (face1Vector != null && face2Vector != null) {
+  double distance = compareTwoFace(face1Vector, face2Vector);
+  resultText = "顔距離：$distance";
+  if (distance <= 0.9) {
+    resultText += ",同じ人である可能性が高い";
+  } else {
+    resultText += ",違う人である可能性が高い";
+  }
+} else {
+  resultText = "顔の特徴量抽出失敗しました";
+}
+```
+```
+double simDistance(List<double> vector1, List<double> vector2) {
+  double distance = 0;
+  if (vector1.length == vector2.length) {
+    for (int i = 0; i < vector1.length; i++) {
+      double temp = pow((vector1[i] - vector2[i]), 2);
+      distance += temp;
+    }
+    distance = sqrt(distance);
+  }
+  return distance;
+}
+
+double compareTwoFace(List<double> faceVector, List<double> otherFaceToken) {
+  double distance = simDistance(faceVector, otherFaceToken);
+  return distance;
+}
+```
+
+
+
