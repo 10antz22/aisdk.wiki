@@ -1,4 +1,4 @@
-建议您首先阅读[快速开始](https://github.com/10antz22/aisdk/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)后，理解了本AI SDK的基本步骤后，再来阅读本文档。
+建议您首先阅读[快速开始](https://github.com/10antz22/aisdk/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B(%E4%B8%AD%E6%96%87))后，理解了本AI SDK的基本步骤后，再来阅读本文档。
 ***
 
 本文档将介绍如何使用flutter AI SDK来实现人脸识别（口罩识别），人脸比对，物体识别，图像分割，超分辨率功能。
