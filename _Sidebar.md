@@ -1,4 +1,4 @@
-# 日本語
+# 日本語ドキュメント
 ## [クイックスタート](https://github.com/10antz22/aisdk/wiki/%E3%82%AF%E3%82%A4%E3%83%83%E3%82%AF%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%88(%E6%97%A5%E6%9C%AC%E8%AA%9E))
 * [AI SDKについて](https://github.com/10antz22/aisdk/wiki/%E3%82%AF%E3%82%A4%E3%83%83%E3%82%AF%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%88(%E6%97%A5%E6%9C%AC%E8%AA%9E)#ai-sdk%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6)
 * [クイックスタート](https://github.com/10antz22/aisdk/wiki/%E3%82%AF%E3%82%A4%E3%83%83%E3%82%AF%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%88(%E6%97%A5%E6%9C%AC%E8%AA%9E)#%E3%82%AF%E3%82%A4%E3%83%83%E3%82%AF%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%88)
@@ -31,3 +31,38 @@
 * [物体認識機能](https://github.com/10antz22/aisdk/wiki/%E6%97%A5%E6%9C%AC%E8%AA%9E%EF%BC%9AiOS-AI-SDK#%E7%89%A9%E4%BD%93%E8%AA%8D%E8%AD%98%E6%A9%9F%E8%83%BD)
 * [画像セグメンテーション機能](https://github.com/10antz22/aisdk/wiki/%E6%97%A5%E6%9C%AC%E8%AA%9E%EF%BC%9AiOS-AI-SDK#%E7%94%BB%E5%83%8F%E3%82%BB%E3%82%B0%E3%83%A1%E3%83%B3%E3%83%86%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3%E6%A9%9F%E8%83%BD)
 * [超解像度機能](https://github.com/10antz22/aisdk/wiki/%E6%97%A5%E6%9C%AC%E8%AA%9E%EF%BC%9AiOS-AI-SDK#%E8%B6%85%E8%A7%A3%E5%83%8F%E5%BA%A6%E6%A9%9F%E8%83%BD)
+
+<br/><br/>
+# 中文文档
+## [快速开始](https://github.com/10antz22/aisdk/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B(%E4%B8%AD%E6%96%87))
+* [关于AI SDK](https://github.com/10antz22/aisdk/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B(%E4%B8%AD%E6%96%87)#%E5%85%B3%E4%BA%8Eai-sdk)
+* [快速开始](https://github.com/10antz22/aisdk/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B(%E4%B8%AD%E6%96%87)#%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)
+  * [下载Flutter AI SDK](https://github.com/10antz22/aisdk/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B(%E4%B8%AD%E6%96%87)#1-%E4%B8%8B%E8%BD%BDflutter-ai-sdk)
+  * [下载人脸识别功能所需要的AI模型](https://github.com/10antz22/aisdk/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B(%E4%B8%AD%E6%96%87)#2-%E4%B8%8B%E8%BD%BD%E4%BA%BA%E8%84%B8%E8%AF%86%E5%88%AB%E5%8A%9F%E8%83%BD%E6%89%80%E9%9C%80%E8%A6%81%E7%9A%84ai%E6%A8%A1%E5%9E%8B)
+  * [初始化AI SDK](https://github.com/10antz22/aisdk/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B(%E4%B8%AD%E6%96%87)#3-%E5%88%9D%E5%A7%8B%E5%8C%96ai-sdk)
+  * [调用AI模型](https://github.com/10antz22/aisdk/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B(%E4%B8%AD%E6%96%87)#4-%E8%B0%83%E7%94%A8ai%E6%A8%A1%E5%9E%8B)
+* [总结](https://github.com/10antz22/aisdk/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B(%E4%B8%AD%E6%96%87)#%E6%80%BB%E7%BB%93)
+
+## [Flutter AI SDK](https://github.com/10antz22/aisdk/wiki/%E4%B8%AD%E6%96%87%EF%BC%9AFlutter-AI-SDK)
+* [共通部分](https://github.com/10antz22/aisdk/wiki/%E4%B8%AD%E6%96%87%EF%BC%9AFlutter-AI-SDK#%E5%85%B1%E9%80%9A%E9%83%A8%E5%88%86)
+* [人脸识别（口罩识别）功能](https://github.com/10antz22/aisdk/wiki/%E4%B8%AD%E6%96%87%EF%BC%9AFlutter-AI-SDK#%E4%BA%BA%E8%84%B8%E8%AF%86%E5%88%AB%E5%8F%A3%E7%BD%A9%E8%AF%86%E5%88%AB%E5%8A%9F%E8%83%BD)
+* [人脸比对功能](https://github.com/10antz22/aisdk/wiki/%E4%B8%AD%E6%96%87%EF%BC%9AFlutter-AI-SDK#%E4%BA%BA%E8%84%B8%E6%AF%94%E5%AF%B9%E5%8A%9F%E8%83%BD)
+* [物体识别功能](https://github.com/10antz22/aisdk/wiki/%E4%B8%AD%E6%96%87%EF%BC%9AFlutter-AI-SDK#%E7%89%A9%E4%BD%93%E8%AF%86%E5%88%AB%E5%8A%9F%E8%83%BD)
+* [图像分割功能](https://github.com/10antz22/aisdk/wiki/%E4%B8%AD%E6%96%87%EF%BC%9AFlutter-AI-SDK#%E5%9B%BE%E5%83%8F%E5%88%86%E5%89%B2%E5%8A%9F%E8%83%BD)
+* [超分辨率功能](https://github.com/10antz22/aisdk/wiki/%E4%B8%AD%E6%96%87%EF%BC%9AFlutter-AI-SDK#%E8%B6%85%E5%88%86%E8%BE%A8%E7%8E%87%E5%8A%9F%E8%83%BD)
+
+## [Android AI SDK](https://github.com/10antz22/aisdk/wiki/%E4%B8%AD%E6%96%87%EF%BC%9AAndroid-AI-SDK)
+* [共通部分](https://github.com/10antz22/aisdk/wiki/%E4%B8%AD%E6%96%87%EF%BC%9AAndroid-AI-SDK#%E5%85%B1%E9%80%9A%E9%83%A8%E5%88%86)
+* [人脸识别（口罩识别）功能](https://github.com/10antz22/aisdk/wiki/%E4%B8%AD%E6%96%87%EF%BC%9AAndroid-AI-SDK#%E4%BA%BA%E8%84%B8%E8%AF%86%E5%88%AB%E5%8F%A3%E7%BD%A9%E8%AF%86%E5%88%AB%E5%8A%9F%E8%83%BD)
+* [人脸比对功能](https://github.com/10antz22/aisdk/wiki/%E4%B8%AD%E6%96%87%EF%BC%9AAndroid-AI-SDK#%E4%BA%BA%E8%84%B8%E6%AF%94%E5%AF%B9%E5%8A%9F%E8%83%BD)
+* [物体识别功能](https://github.com/10antz22/aisdk/wiki/%E4%B8%AD%E6%96%87%EF%BC%9AAndroid-AI-SDK#%E7%89%A9%E4%BD%93%E8%AF%86%E5%88%AB%E5%8A%9F%E8%83%BD)
+* [图像分割功能](https://github.com/10antz22/aisdk/wiki/%E4%B8%AD%E6%96%87%EF%BC%9AAndroid-AI-SDK#%E5%9B%BE%E5%83%8F%E5%88%86%E5%89%B2%E5%8A%9F%E8%83%BD)
+* [超分辨率功能](https://github.com/10antz22/aisdk/wiki/%E4%B8%AD%E6%96%87%EF%BC%9AAndroid-AI-SDK#%E8%B6%85%E5%88%86%E8%BE%A8%E7%8E%87%E5%8A%9F%E8%83%BD)
+
+## [iOS AI SDK](https://github.com/10antz22/aisdk/wiki/%E4%B8%AD%E6%96%87%EF%BC%9AiOS-AI-SDK)
+* [共通部分](https://github.com/10antz22/aisdk/wiki/%E4%B8%AD%E6%96%87%EF%BC%9AiOS-AI-SDK#%E5%85%B1%E9%80%9A%E9%83%A8%E5%88%86)
+* [人脸识别（口罩识别）功能](https://github.com/10antz22/aisdk/wiki/%E4%B8%AD%E6%96%87%EF%BC%9AiOS-AI-SDK#%E4%BA%BA%E8%84%B8%E8%AF%86%E5%88%AB%E5%8F%A3%E7%BD%A9%E8%AF%86%E5%88%AB%E5%8A%9F%E8%83%BD)
+* [人脸比对功能](https://github.com/10antz22/aisdk/wiki/%E4%B8%AD%E6%96%87%EF%BC%9AiOS-AI-SDK#%E4%BA%BA%E8%84%B8%E6%AF%94%E5%AF%B9%E5%8A%9F%E8%83%BD)
+* [物体识别功能](https://github.com/10antz22/aisdk/wiki/%E4%B8%AD%E6%96%87%EF%BC%9AiOS-AI-SDK#%E7%89%A9%E4%BD%93%E8%AF%86%E5%88%AB%E5%8A%9F%E8%83%BD)
+* [图像分割功能](https://github.com/10antz22/aisdk/wiki/%E4%B8%AD%E6%96%87%EF%BC%9AiOS-AI-SDK#%E5%9B%BE%E5%83%8F%E5%88%86%E5%89%B2%E5%8A%9F%E8%83%BD)
+* [超分辨率功能](https://github.com/10antz22/aisdk/wiki/%E4%B8%AD%E6%96%87%EF%BC%9AiOS-AI-SDK#%E8%B6%85%E5%88%86%E8%BE%A8%E7%8E%87%E5%8A%9F%E8%83%BD)
