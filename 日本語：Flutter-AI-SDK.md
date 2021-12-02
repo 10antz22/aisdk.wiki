@@ -1,19 +1,19 @@
-[クイックスタート](https://github.com/10antz22/aisdk/wiki/%E3%82%AF%E3%82%A4%E3%83%83%E3%82%AF%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%88(%E6%97%A5%E6%9C%AC%E8%AA%9E))を最初にお読みになることをお勧めします，このAISDKの基本的な手順を理解したら、このドキュメントを読んでください。
+[クイックスタート](https://github.com/10antz22/aisdk/wiki/%E3%82%AF%E3%82%A4%E3%83%83%E3%82%AF%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%88(%E6%97%A5%E6%9C%AC%E8%AA%9E))を最初にお読みになることをお勧めします。このAISDKの基本的な手順を理解したら、このドキュメントをお読みください。
 ***
 
-このドキュメントでは、Android AI SDKを使用して、顔認識（マスク認識）、顔比較、物体認識、画像セグメンテーション、および超解像度機能を実現する方法を紹介します。
+　このドキュメントでは、Android AI SDKを使用して、顔認識（マスク認識）、顔比較、物体認識、画像セグメンテーション、および超解像度機能を実現する方法を紹介します。
 # 共通部分
 AI機能を統合する前に、Flutter AI SDKをダウンロードし、SDKをプロジェクトに統合する必要があります。
-[ここ](https://github.com/10antz22/aisdk/releases/download/v1.0/flutter_aisdk_v1.zip)からFlutter AI SDK压缩包，圧縮ファイルをダウンロードし，Flutterプロジェクトファオルだーに解凍します。
-flutterプロジェクトの`pubspec.yaml`ファイルを開いて，`dependencies`の下部にAI SDKを導入します， pathはSDK解凍の位置。
+[ここ](https://github.com/10antz22/aisdk/releases/download/v1.0/flutter_aisdk_v1.zip)からFlutter AI SDK圧縮ファイルをダウンロードし、Flutterプロジェクトフォルダーに解凍します。
+flutterプロジェクトの`pubspec.yaml`ファイルを開いて，`dependencies`の下部にAI SDKを導入します。pathはSDKを解凍する位置です。
 ```
   aisdk:
       path: ../aisdk
 ```
 # 顔認識（マスク認識）機能
 ### 1.必要なAIモデルをダウンロードする
-[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/facemask_v1.tflite)と[labelファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/facemask_v1.txt)をダウンロードし，プロジェクトの`assets`フォルダーに置いときます， 例えば`assets/models/`フォルダーの中に。<br/>
-flutterプロジェクトの`pubspec.yaml`ファイルを開いて，`assets`の下部にAIモデルファイルの位置を追加します。
+[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/facemask_v1.tflite)と[labelファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/facemask_v1.txt)をダウンロードし、プロジェクトの`assets`フォルダーに置いておきます。例えば`assets/models/`フォルダーの中など。<br/>
+flutterプロジェクトの`pubspec.yaml`ファイルを開いて、`assets`の下部にAIモデルファイルの位置を追加します。
 ```
   assets:
     - assets/facemask_v1.tflite
@@ -65,8 +65,8 @@ flutterプロジェクトの`pubspec.yaml`ファイルを開いて，`assets`の
 顔比較機能には2つのAI機能が必要です。まず、顔認識機能で顔の座標を認識し、その座標に応じて顔の部分の画像を切り出し、顔の部分の画像を顔特徴値抽出AIモデルに転送します。 その後、顔の特徴値により、2枚の写真の顔が同一人物であるかどうかを判断することができます。<br/>
 前編では顔認識機能について詳しく紹介しましたが、今回は顔特徴抽出機能の使い方のみを紹介します。
 ### 1.AIモデルをダウンロードする
-[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/facenet_v1.tflite)をダウンロードし，プロジェクトの`assets`フォルダーに置いときます， 例えば`assets/models/`フォルダーの中に。<br/>
-flutterプロジェクトの`pubspec.yaml`ファイルを開いて，`assets`の下部にAIモデルファイルの位置を追加します。
+[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/facenet_v1.tflite)をダウンロードし、プロジェクトの`assets`フォルダーに置いておきます。 例えば`assets/models/`フォルダーの中など。<br/>
+flutterプロジェクトの`pubspec.yaml`ファイルを開いて、`assets`の下部にAIモデルファイルの位置を追加します。
 ```
   assets:
     - assets/facenet_v1.tflite
@@ -141,8 +141,8 @@ double compareTwoFace(List<double> faceVector, List<double> otherFaceToken) {
 
 # 物体認識機能
 ### 1.必要なAIモデルをダウンロードする
-[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/object_detection_v1.tflite)と[labelファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/object_detection_v1.txt)をダウンロードし，プロジェクトの`assets`フォルダーに置いときます， 例えば`assets/models/`フォルダーの中に。<br/>
-flutterプロジェクトの`pubspec.yaml`ファイルを開いて，`assets`の下部にAIモデルファイルの位置を追加します。
+[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/object_detection_v1.tflite)と[labelファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/object_detection_v1.txt)をダウンロードし、プロジェクトの`assets`フォルダーに置いておきます。例えば`assets/models/`フォルダーの中など。<br/>
+flutterプロジェクトの`pubspec.yaml`ファイルを開いて、`assets`の下部にAIモデルファイルの位置を追加します。
 ```
   assets:
     - assets/object_detection_v1.tflite
@@ -195,7 +195,7 @@ if (resultMap["error"] != null) {
 
 # 画像セグメンテーション機能
 ### 1.必要なAIモデルをダウンロードする
-[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/segmentation_v1.tflite)と[labelファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/segmentation_v1.txt)をダウンロードし，プロジェクトの`assets`フォルダーに置いときます， 例えば`assets/models/`フォルダーの中に。<br/>
+[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/segmentation_v1.tflite)と[labelファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/segmentation_v1.txt)をダウンロードし、プロジェクトの`assets`フォルダーに置いておきます。例えば`assets/models/`フォルダーの中など。<br/>
 flutterプロジェクトの`pubspec.yaml`ファイルを開いて，`assets`の下部にAIモデルファイルの位置を追加します。
 ```
   assets:
@@ -240,8 +240,8 @@ if (resultMap["error"] != null) {
 
 # 超解像度機能
 ### 1.必要なAIモデルをダウンロードする
-[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/sr_v1.tflite)をダウンロードし，プロジェクトの`assets`フォルダーに置いときます， 例えば`assets/models/`フォルダーの中に。<br/>
-flutterプロジェクトの`pubspec.yaml`ファイルを開いて，`assets`の下部にAIモデルファイルの位置を追加します。
+[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/sr_v1.tflite)をダウンロードし、プロジェクトの`assets`フォルダーに置いておきます。例えば`assets/models/`フォルダーの中など。<br/>
+flutterプロジェクトの`pubspec.yaml`ファイルを開いて、`assets`の下部にAIモデルファイルの位置を追加します。
 ```
   assets:
     - assets/sr_v1.tflite
