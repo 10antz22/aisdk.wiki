@@ -6,7 +6,7 @@
 AI機能を統合する前に、Android AI SDKをダウンロードし、SDKをプロジェクトに統合する必要があります。
 [ここ](https://github.com/10antz22/aisdk/releases/download/v1.0/android_sdk_v1.zip)からAndroid AI SDK圧縮ファイルをダウンロードし，Androidプロジェクトファオルだーに解凍します。
 <br/><br/>
-次に、Android AI SDKでは、AIモデルの呼び出し結果がデリゲートとして返されるため、AI関数を呼び出すページは`AntzModelDelegate`継承する必要があります, AIモデルが正常に呼び出されたとき， `inferenceSuccess()`メソッドで推論結果を返します。 AIモデルの呼び出しが失敗したとき，失敗の理由は`modelError()`メソッドで返されます。
+次に、Android AI SDKでは、AIモデルの呼び出し結果がデリゲートとして返されるため、AI関数を呼び出すページは`AntzModelDelegate`継承する必要があります。AIモデルが正常に呼び出されたとき、 `inferenceSuccess()`メソッドで推論結果を返します。 AIモデルの呼び出しが失敗したとき、失敗の理由は`modelError()`メソッドで返されます。
 ```
 public class MainActivity extends AppCompatActivity implements AntzModelDelegate {
 
@@ -25,7 +25,7 @@ public class MainActivity extends AppCompatActivity implements AntzModelDelegate
 
 # 顔認識（マスク認識）機能
 ### 1.必要なAIモデルをダウンロードする
-[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/facemask_v1.tflite)と[labelファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/facemask_v1.txt)をダウンロードし，プロジェクトのassetsフォルダーに置く。<br/>
+[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/facemask_v1.tflite)と[labelファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/facemask_v1.txt)をダウンロードし、プロジェクトのassetsフォルダーに置きます。<br/>
 ### 2. AI SDKを初期化する
 * modelCateogry:`AntzModelCategory.MODEL_CATEGORY_FACE_DETECTION`
 ```
@@ -56,7 +56,7 @@ modelHelper.inference(bitmap);
 顔比較機能には2つのAI機能が必要です。まず、顔認識機能で顔の座標を認識し、その座標に応じて顔の部分の画像を切り出し、顔の部分の画像を顔特徴値抽出AIモデルに転送します。 その後、顔の特徴値により、2枚の写真の顔が同一人物であるかどうかを判断することができます。<br/>
 前編では顔認識機能について詳しく紹介しましたが、今回は顔特徴抽出機能の使い方のみを紹介します。
 ### 1.必要なAIモデルをダウンロードする
-[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/facenet_v1.tflite)をダウンロードし，プロジェクトのassetsフォルダーに置く。<br/>
+[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/facenet_v1.tflite)をダウンロードし、プロジェクトのassetsフォルダーに置きます。<br/>
 ### 2. AI SDKを初期化する
 * modelCateogry:`MODEL_CATEGORY_FACE_MOBILENET`
 ```
@@ -86,7 +86,7 @@ modelHelper.inference(bitmap);
 
 # 物体認識機能
 ### 1.必要なAIモデルをダウンロードする
-[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/object_detection_v1.tflite)と[labelファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/object_detection_v1.txt)をダウンロードし，プロジェクトのassetsフォルダーに置く。<br/>
+[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/object_detection_v1.tflite)と[labelファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/object_detection_v1.txt)をダウンロードし、プロジェクトのassetsフォルダーに置きます。<br/>
 ### 2. AI SDKを初期化する
 * modelCateogry:`MODEL_CATEGORY_OBJECT_DETECTION`
 ```
@@ -115,7 +115,7 @@ modelHelper.inference(bitmap);
 
 # 画像セグメンテーション機能
 ### 1.必要なAIモデルをダウンロードする
-[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/segmentation_v1.tflite)と[labelファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/segmentation_v1.txt)をダウンロードし，プロジェクトのassetsフォルダーに置く。<br/>
+[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/segmentation_v1.tflite)と[labelファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/segmentation_v1.txt)をダウンロードし、プロジェクトのassetsフォルダーに置きます。<br/>
 ### 2. AI SDKを初期化する
 * modelCateogry:`MODEL_CATEGORY_IMAGE_SEGMENTATION`
 ```
@@ -144,7 +144,7 @@ modelHelper.inference(bitmap);
 
 # 超解像度機能
 ### 1.必要なAIモデルをダウンロードする
-[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/sr_v1.tflite)をダウンロードし，プロジェクトのassetsフォルダーに置く。<br/>
+[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/sr_v1.tflite)をダウンロードし、プロジェクトのassetsフォルダーに置きます。<br/>
 ### 2. AI SDKを初期化する
 * modelCateogry:`MODEL_CATEGORY_SUPER_RESOLUTION`
 ```
