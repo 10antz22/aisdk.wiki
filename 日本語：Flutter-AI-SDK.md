@@ -3,7 +3,7 @@
 
 　このドキュメントでは、Android AI SDKを使用して、顔認識（マスク認識）、顔比較、物体認識、画像セグメンテーション、および超解像度機能を実現する方法を紹介します。
 # 共通部分
-AI機能を統合する前に、Flutter AI SDKをダウンロードし、SDKをプロジェクトに統合する必要があります。
+　AI機能を統合する前に、Flutter AI SDKをダウンロードし、SDKをプロジェクトに統合する必要があります。
 [ここ](https://github.com/10antz22/aisdk/releases/download/v1.0/flutter_aisdk_v1.zip)からFlutter AI SDK圧縮ファイルをダウンロードし、Flutterプロジェクトフォルダーに解凍します。
 flutterプロジェクトの`pubspec.yaml`ファイルを開いて，`dependencies`の下部にAI SDKを導入します。pathはSDKを解凍する位置です。
 ```
@@ -12,8 +12,8 @@ flutterプロジェクトの`pubspec.yaml`ファイルを開いて，`dependenci
 ```
 # 顔認識（マスク認識）機能
 ### 1.必要なAIモデルをダウンロードする
-[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/facemask_v1.tflite)と[labelファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/facemask_v1.txt)をダウンロードし、プロジェクトの`assets`フォルダーに置いておきます。例えば`assets/models/`フォルダーの中など。<br/>
-flutterプロジェクトの`pubspec.yaml`ファイルを開いて、`assets`の下部にAIモデルファイルの位置を追加します。
+　[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/facemask_v1.tflite)と[labelファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/facemask_v1.txt)をダウンロードし、プロジェクトの`assets`フォルダーに置いておきます。例えば`assets/models/`フォルダーの中など。<br/>
+　flutterプロジェクトの`pubspec.yaml`ファイルを開いて、`assets`の下部にAIモデルファイルの位置を追加します。
 ```
   assets:
     - assets/facemask_v1.tflite
@@ -38,7 +38,7 @@ flutterプロジェクトの`pubspec.yaml`ファイルを開いて、`assets`の
   }
 ```
 ### 3. AIモデルを呼び出す
-`inferenceOnImage()`を介してAIモデルを呼び出します。パラメーターは、推論する必要のある画像です。呼び出しが成功すると、画像内のすべての顔の座標位置と、マスクが着用されているかどうかが返されます。
+　`inferenceOnImage()`を介してAIモデルを呼び出します。パラメーターは、推論する必要のある画像です。呼び出しが成功すると、画像内のすべての顔の座標位置と、マスクが着用されているかどうかが返されます。
 ```
     Map resultMap = await Aisdk.inferenceOnImage(path: imageFilePath);
     if (resultMap["error"] != null) {
@@ -62,11 +62,11 @@ flutterプロジェクトの`pubspec.yaml`ファイルを開いて、`assets`の
     }
 ```
 # 顔比較機能
-顔比較機能には2つのAI機能が必要です。まず、顔認識機能で顔の座標を認識し、その座標に応じて顔の部分の画像を切り出し、顔の部分の画像を顔特徴値抽出AIモデルに転送します。 その後、顔の特徴値により、2枚の写真の顔が同一人物であるかどうかを判断することができます。<br/>
-前編では顔認識機能について詳しく紹介しましたが、今回は顔特徴抽出機能の使い方のみを紹介します。
+　顔比較機能には2つのAI機能が必要です。まず、顔認識機能で顔の座標を認識し、その座標に応じて顔の部分の画像を切り出し、顔の部分の画像を顔特徴値抽出AIモデルに転送します。 その後、顔の特徴値により、2枚の写真の顔が同一人物であるかどうかを判断することができます。<br/>
+　前編では顔認識機能について詳しく紹介しましたが、今回は顔特徴抽出機能の使い方のみを紹介します。
 ### 1.AIモデルをダウンロードする
-[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/facenet_v1.tflite)をダウンロードし、プロジェクトの`assets`フォルダーに置いておきます。 例えば`assets/models/`フォルダーの中など。<br/>
-flutterプロジェクトの`pubspec.yaml`ファイルを開いて、`assets`の下部にAIモデルファイルの位置を追加します。
+　[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/facenet_v1.tflite)をダウンロードし、プロジェクトの`assets`フォルダーに置いておきます。 例えば`assets/models/`フォルダーの中など。<br/>
+　flutterプロジェクトの`pubspec.yaml`ファイルを開いて、`assets`の下部にAIモデルファイルの位置を追加します。
 ```
   assets:
     - assets/facenet_v1.tflite
@@ -89,7 +89,7 @@ flutterプロジェクトの`pubspec.yaml`ファイルを開いて、`assets`の
   }
 ```
 ### 3. AIモデルを呼び出す
-`inferenceOnImage()`を介してAIモデルを呼び出します。パラメーターは、推論する必要のある画像です。呼び出しが成功すると、顔の特徴値が返されます。
+　`inferenceOnImage()`を介してAIモデルを呼び出します。パラメーターは、推論する必要のある画像です。呼び出しが成功すると、顔の特徴値が返されます。
 ```
   Future<List<double>> callFaceMobileNet(String imagePath) async {
     Map resultMap = await Aisdk.inferenceOnImage(path: imagePath);
@@ -104,7 +104,7 @@ flutterプロジェクトの`pubspec.yaml`ファイルを開いて、`assets`の
   }
 ```
 ### 4. 顔の特徴値を比較する
-`callFaceMobileNet()`メソッドを呼び出すことにより、2つの顔画像の特徴値が取得され、2つの顔特徴値間の距離が計算されます。距離が小さいほど、類似性が高くなります。 一般的に、距離が0.9未満の場合、同じ人物である可能性が高くなります。
+　`callFaceMobileNet()`メソッドを呼び出すことにより、2つの顔画像の特徴値が取得され、2つの顔特徴値間の距離が計算されます。距離が小さいほど、類似性が高くなります。 一般的に、距離が0.9未満の場合、同じ人物である可能性が高くなります。
 ```
 List<double> face1Vector = await callFaceMobileNet(savedFace1FilePath);
 List<double> face2Vector = await callFaceMobileNet(savedFace2FilePath);
@@ -141,8 +141,8 @@ double compareTwoFace(List<double> faceVector, List<double> otherFaceToken) {
 
 # 物体認識機能
 ### 1.必要なAIモデルをダウンロードする
-[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/object_detection_v1.tflite)と[labelファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/object_detection_v1.txt)をダウンロードし、プロジェクトの`assets`フォルダーに置いておきます。例えば`assets/models/`フォルダーの中など。<br/>
-flutterプロジェクトの`pubspec.yaml`ファイルを開いて、`assets`の下部にAIモデルファイルの位置を追加します。
+　[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/object_detection_v1.tflite)と[labelファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/object_detection_v1.txt)をダウンロードし、プロジェクトの`assets`フォルダーに置いておきます。例えば`assets/models/`フォルダーの中など。<br/>
+　flutterプロジェクトの`pubspec.yaml`ファイルを開いて、`assets`の下部にAIモデルファイルの位置を追加します。
 ```
   assets:
     - assets/object_detection_v1.tflite
@@ -169,7 +169,7 @@ flutterプロジェクトの`pubspec.yaml`ファイルを開いて、`assets`の
   }
 ```
 ### 3. AIモデルを呼び出す
-`inferenceOnImage()`を介してAIモデルを呼び出します。パラメーターは、推論する必要のある画像です。呼び出しが成功すると、画像内のすべての識別可能なオブジェクトの座標位置、信頼水準、および名前が返されます。
+　`inferenceOnImage()`を介してAIモデルを呼び出します。パラメーターは、推論する必要のある画像です。呼び出しが成功すると、画像内のすべての識別可能なオブジェクトの座標位置、信頼水準、および名前が返されます。
 ```
 Map resultMap = await Aisdk.inferenceOnImage(path: imagePath);
 if (resultMap["error"] != null) {
@@ -195,8 +195,8 @@ if (resultMap["error"] != null) {
 
 # 画像セグメンテーション機能
 ### 1.必要なAIモデルをダウンロードする
-[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/segmentation_v1.tflite)と[labelファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/segmentation_v1.txt)をダウンロードし、プロジェクトの`assets`フォルダーに置いておきます。例えば`assets/models/`フォルダーの中など。<br/>
-flutterプロジェクトの`pubspec.yaml`ファイルを開いて，`assets`の下部にAIモデルファイルの位置を追加します。
+　[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/segmentation_v1.tflite)と[labelファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/segmentation_v1.txt)をダウンロードし、プロジェクトの`assets`フォルダーに置いておきます。例えば`assets/models/`フォルダーの中など。<br/>
+　flutterプロジェクトの`pubspec.yaml`ファイルを開いて，`assets`の下部にAIモデルファイルの位置を追加します。
 ```
   assets:
     - assets/segmentation_v1.tflite
@@ -223,7 +223,7 @@ flutterプロジェクトの`pubspec.yaml`ファイルを開いて，`assets`の
   }
 ```
 ### 3. AIモデルを呼び出す
-`inferenceOnImage()`を介してAIモデルを呼び出します。パラメーターは、推論する必要のある画像です。呼び出しが成功すると、各ピクセルに対応するカテゴリが `result`に返され、同時に`overlayImage`が直接表示に使用できるマスク画像を返します。
+　`inferenceOnImage()`を介してAIモデルを呼び出します。パラメーターは、推論する必要のある画像です。呼び出しが成功すると、各ピクセルに対応するカテゴリが `result`に返され、同時に`overlayImage`が直接表示に使用できるマスク画像を返します。
 ```
 Map resultMap = await Aisdk.inferenceOnImage(path: imagePath);
 if (resultMap["error"] != null) {
@@ -240,8 +240,8 @@ if (resultMap["error"] != null) {
 
 # 超解像度機能
 ### 1.必要なAIモデルをダウンロードする
-[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/sr_v1.tflite)をダウンロードし、プロジェクトの`assets`フォルダーに置いておきます。例えば`assets/models/`フォルダーの中など。<br/>
-flutterプロジェクトの`pubspec.yaml`ファイルを開いて、`assets`の下部にAIモデルファイルの位置を追加します。
+　[モデルファイル](https://github.com/10antz22/aisdk/releases/download/v1.0/sr_v1.tflite)をダウンロードし、プロジェクトの`assets`フォルダーに置いておきます。例えば`assets/models/`フォルダーの中など。<br/>
+　flutterプロジェクトの`pubspec.yaml`ファイルを開いて、`assets`の下部にAIモデルファイルの位置を追加します。
 ```
   assets:
     - assets/sr_v1.tflite
@@ -264,7 +264,7 @@ flutterプロジェクトの`pubspec.yaml`ファイルを開いて、`assets`の
   }
 ```
 ### 3. AIモデルを呼び出す
-超解像モデルは50x50ピクセルの画像に対してのみ超解像処理を実行できるため、大きな画像の場合、超解像処理のために複数の50x50画像に分割する必要があり、最後にすべての画像をマージして最終的な画像を取得します。
+　超解像モデルは50x50ピクセルの画像に対してのみ超解像処理を実行できるため、大きな画像の場合、超解像処理のために複数の50x50画像に分割する必要があり、最後にすべての画像をマージして最終的な画像を取得します。
 ```
 Future<String> callSRModel(img.Image oriImage) async {
   int oriImageWidth = oriImage.width;
